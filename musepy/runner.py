@@ -82,8 +82,8 @@ def run_batch(cfg, count):
                      cfg.get("bad_proxy_file", "bad-proxies.txt"),
                      max_per_ip=cfg.get("max_per_ip", 6),
                      required_country=cfg.get("proxy_country", "US")
-                     if cfg.get("require_us_proxy", True) else "")
-    if cfg.get("require_us_proxy", True) and pool.lines:
+                     if cfg.get("require_proxy_country", cfg.get("require_us_proxy", True)) else "")
+    if cfg.get("require_proxy_country", cfg.get("require_us_proxy", True)) and pool.lines:
         kept, retired = pool.verify_pool()
         log(f"US proxy gate: kept {len(kept)}, retired {len(retired)}")
         if not kept:
