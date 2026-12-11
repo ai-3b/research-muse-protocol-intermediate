@@ -10,7 +10,7 @@ Bản trung gian giữ lõi giao thức HTTP và bổ sung những điểm Spear
 - Hộp thư tạm mail.tm tự tạo + tự lấy mã xác minh (chỉ lấy mã mới sau khi gửi).
 - Kho tài khoản/cookie SQLite `accounts.db`, kiểm tra cookie sống/chết, đăng nhập lại bằng OTP.
 - Dashboard cookie chỉ nghe 127.0.0.1.
-- Pool proxy Mỹ sticky: kiểm chứng IP thoát thật qua ipinfo/ip-api trước khi chạy, proxy thoát không phải US bị loại vào bad-proxies.txt; hạn mức thành công mỗi IP. Lệnh riêng: `py main.py proxy-check`.
+- Pool proxy Mỹ sticky: kiểm chứng IP thoát thật qua ipinfo/ip-api trước khi chạy, proxy thoát không phải US bị loại vào bad-proxies.txt; hạn mức thành công mỗi IP. Lệnh riêng: `py main.py proxy-check`. Đổi vùng kiểm tra bằng `proxy_country` trong config (US, CA, GB...), tắt cổng bằng `require_proxy_country: false`.
 - Chuỗi mã mời tự nối hoặc một mã cố định; nhiều làn (workers).
 - Ngữ nghĩa dừng batch khi bị từ chối nghiệp vụ/geo-gate, không đốt thêm email/IP.
 - Smoke test ngoại tuyến mock mạng: `py test_onboarding_smoke.py
