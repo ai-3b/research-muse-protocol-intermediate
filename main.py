@@ -18,6 +18,7 @@ def main(argv=None):
     r = sub.add_parser("relogin")
     r.add_argument("email")
     sub.add_parser("cookie-web")
+    sub.add_parser("proxy-check", help="verify exit country of every pool proxy")
     sub.add_parser("smoke")
     args = ap.parse_args(argv)
     if args.cmd == "smoke":
@@ -35,6 +36,18 @@ def main(argv=None):
             print(row["email"], check_cookie(store, row["email"]))
     elif args.cmd == "relogin":
         relogin(cfg, store, args.email)
+    elif args.cmd == "proxy-check":
+        from musepy.proxy_pool import ProxyPool
+        pool = ProxyPool(cfg.get("proxy_file", "proxies.txt"),
+                         cfg.get("bad_proxy_file", "bad-proxies.txt"),
+                         max_per_ip=cfg.get("max_per_ip", 6),
+                         required_country=cfg.get("proxy_country", "US"))
+        if cfg.get("proxy") and not pool.lines:
+            pool.lines = [cfg["proxy"]]
+        kept, retired = pool.verify_pool()
+        print(f"kept {len(kept)} retired {len(retired)}")
+        for label, info in kept + retired:
+            print(label, info)
     elif args.cmd == "cookie-web":
         cookie_web(store, cfg.get("cookie_web_port", 8765))
 
