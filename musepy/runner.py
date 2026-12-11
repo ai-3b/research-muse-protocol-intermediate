@@ -80,7 +80,14 @@ def run_batch(cfg, count):
     store = Store(cfg.get("db", "accounts.db"))
     pool = ProxyPool(cfg.get("proxy_file", "proxies.txt"),
                      cfg.get("bad_proxy_file", "bad-proxies.txt"),
-                     max_per_ip=cfg.get("max_per_ip", 6))
+                     max_per_ip=cfg.get("max_per_ip", 6),
+                     required_country=cfg.get("proxy_country", "US")
+                     if cfg.get("require_us_proxy", True) else "")
+    if cfg.get("require_us_proxy", True) and pool.lines:
+        kept, retired = pool.verify_pool()
+        log(f"US proxy gate: kept {len(kept)}, retired {len(retired)}")
+        if not kept:
+            raise LabError("no US-exit proxy left in pool; batch not started")
     if cfg.get("proxy") and not pool.lines:
         pool.lines = [cfg["proxy"]]
     workers = max(1, min(cfg.get("workers", 1), count))
